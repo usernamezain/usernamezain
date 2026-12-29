@@ -21,32 +21,67 @@
       transform-origin: center;
       animation: popSq 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
     }
+    .av-sq {
+      animation: fadeSq 12s ease-out infinite backwards;
+    }
+    .blur-fade {
+      animation: blurFade 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    .type-in {
+      animation: typeIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
     @keyframes popSq {
-      0% { opacity: 0; transform: scale(0.35); }
-      6% { opacity: 1; transform: scale(1.06); }
+      0% { opacity: 0; transform: scale(0.4); }
+      6% { opacity: 1; transform: scale(1.05); }
       9% { opacity: 1; transform: scale(1); }
       86% { opacity: 1; transform: scale(1); }
-      93% { opacity: 0; transform: scale(0.35); }
-      100% { opacity: 0; transform: scale(0.35); }
+      93% { opacity: 0; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(0.4); }
+    }
+    @keyframes fadeSq {
+      0% { opacity: 0; }
+      7% { opacity: 1; }
+      86% { opacity: 1; }
+      93% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes blurFade {
+      0% { opacity: 0; filter: blur(4px); transform: translateY(4px); }
+      8% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+      86% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+      93% { opacity: 0; filter: blur(4px); transform: translateY(-3px); }
+      100% { opacity: 0; filter: blur(4px); transform: translateY(-3px); }
+    }
+    @keyframes typeIn {
+      0% { opacity: 0; filter: blur(3px); clip-path: inset(0 100% 0 0); }
+      3% { opacity: 1; filter: blur(1px); clip-path: inset(0 70% 0 0); }
+      10% { opacity: 1; filter: blur(0px); clip-path: inset(0 0% 0 0); }
+      86% { opacity: 1; filter: blur(0px); clip-path: inset(0 0% 0 0); }
+      93% { opacity: 0; filter: blur(4px); clip-path: inset(0 0% 0 0); }
+      100% { opacity: 0; filter: blur(4px); clip-path: inset(0 100% 0 0); }
     }
     
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+        filter: none !important;
+        clip-path: none !important;
       }
     }
   </style>
   <rect x="0.5" y="0.5" width="629" height="194" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
   
-    <g class="sq" style="animation-delay:0.63s">
-      <rect x="32" y="28" width="12" height="12" rx="3" fill="#39D353"/>
-      <text x="54" y="39" font-size="18" font-weight="700" fill="#E6EDF3">Copse</text>
-      <text x="598" y="39" text-anchor="end" font-size="15" font-weight="700" fill="#26A641">-&gt;</text>
-      <text x="32" y="78" font-size="13.5" font-weight="400" fill="#8B949E">Fast, lightweight Rust systems &amp; developer tooling</text>
-      <text x="32" y="99" font-size="13.5" font-weight="400" fill="#8B949E">project.</text>
-      <circle cx="520" cy="154" r="5" fill="#dea584"/>
-      <text x="532" y="158" font-size="12" font-weight="400" fill="#8B949E">Rust</text>
+    <g>
+      <rect class="sq" x="32" y="28" width="12" height="12" rx="3" fill="#39D353" style="animation-delay:1.03s"/>
+      <text class="type-in" x="54" y="39" font-size="18" font-weight="700" fill="#E6EDF3" style="animation-delay:1.03s">Copse</text>
+      <text class="blur-fade" x="598" y="39" text-anchor="end" font-size="15" font-weight="700" fill="#26A641" style="animation-delay:1.03s">-&gt;</text>
+      <text class="type-in" x="32" y="78" font-size="13.5" font-weight="400" fill="#8B949E" style="animation-delay:1.18s">Fast, lightweight Rust systems &amp; developer tooling</text>
+      <text class="type-in" x="32" y="99" font-size="13.5" font-weight="400" fill="#8B949E" style="animation-delay:1.32s">project.</text>
+      <g class="blur-fade" style="animation-delay:1.18s">
+        <circle cx="520" cy="154" r="5" fill="#dea584"/>
+        <text x="532" y="158" font-size="12" font-weight="400" fill="#8B949E">Rust</text>
+      </g>
     </g>
     <g class="sq" style="animation-delay:0.83s">
       <rect x="32" y="142" width="52" height="24" rx="6" fill="#161B22" stroke="#30363D" stroke-width="1"/>

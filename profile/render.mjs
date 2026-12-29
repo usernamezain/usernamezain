@@ -43,19 +43,52 @@ function wrapSvg({ width, height, label, fontCss, extraCss = '', palette, body }
       transform-origin: center;
       animation: popSq 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
     }
+    .av-sq {
+      animation: fadeSq 12s ease-out infinite backwards;
+    }
+    .blur-fade {
+      animation: blurFade 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    .type-in {
+      animation: typeIn 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
     @keyframes popSq {
-      0% { opacity: 0; transform: scale(0.35); }
-      6% { opacity: 1; transform: scale(1.06); }
+      0% { opacity: 0; transform: scale(0.4); }
+      6% { opacity: 1; transform: scale(1.05); }
       9% { opacity: 1; transform: scale(1); }
       86% { opacity: 1; transform: scale(1); }
-      93% { opacity: 0; transform: scale(0.35); }
-      100% { opacity: 0; transform: scale(0.35); }
+      93% { opacity: 0; transform: scale(0.4); }
+      100% { opacity: 0; transform: scale(0.4); }
+    }
+    @keyframes fadeSq {
+      0% { opacity: 0; }
+      7% { opacity: 1; }
+      86% { opacity: 1; }
+      93% { opacity: 0; }
+      100% { opacity: 0; }
+    }
+    @keyframes blurFade {
+      0% { opacity: 0; filter: blur(4px); transform: translateY(4px); }
+      8% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+      86% { opacity: 1; filter: blur(0px); transform: translateY(0); }
+      93% { opacity: 0; filter: blur(4px); transform: translateY(-3px); }
+      100% { opacity: 0; filter: blur(4px); transform: translateY(-3px); }
+    }
+    @keyframes typeIn {
+      0% { opacity: 0; filter: blur(3px); clip-path: inset(0 100% 0 0); }
+      3% { opacity: 1; filter: blur(1px); clip-path: inset(0 70% 0 0); }
+      10% { opacity: 1; filter: blur(0px); clip-path: inset(0 0% 0 0); }
+      86% { opacity: 1; filter: blur(0px); clip-path: inset(0 0% 0 0); }
+      93% { opacity: 0; filter: blur(4px); clip-path: inset(0 0% 0 0); }
+      100% { opacity: 0; filter: blur(4px); clip-path: inset(0 100% 0 0); }
     }
     ${extraCss}
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
+        filter: none !important;
+        clip-path: none !important;
       }
     }
   </style>
@@ -94,7 +127,7 @@ async function renderHeader(config, avatarGrid, palette) {
       const fill = palette.avatarShades[shadeIdx] || palette.squares[0];
       const delay = (((r + c) / 78) * 1.4).toFixed(2);
       avatarRects.push(
-        `<rect class="sq" x="${avX0 + c * avStep}" y="${avY0 + r * avStep}" width="${avSize}" height="${avSize}" rx="2" fill="${fill}" style="animation-delay:${delay}s"/>`
+        `<rect class="av-sq" x="${avX0 + c * avStep}" y="${avY0 + r * avStep}" width="${avSize}" height="${avSize}" rx="2" fill="${fill}" style="animation-delay:${delay}s"/>`
       );
     }
   }
@@ -184,10 +217,12 @@ async function renderHeader(config, avatarGrid, palette) {
     <g clip-path="url(#nameClip)">
       <rect class="sweep" x="${gridX0}" y="${gridY0}" width="160" height="${gridH}" fill="url(#sweepGrad)"/>
     </g>
-    <g class="meta-fade" style="animation-delay:1.8s">
-      <text x="${gridX0}" y="${gridY0 + gridH + 54}" font-size="21" font-weight="700" fill="${palette.text}">${esc(config.role)}</text>
-      <rect x="${gridX0}" y="${gridY0 + gridH + 74}" width="10" height="10" rx="2" fill="${palette.squares[3]}"/>
-      <text x="${gridX0 + 18}" y="${gridY0 + gridH + 83}" font-size="14" font-weight="400" fill="${palette.secondary}">${esc(config.location)}  ·  @${esc(config.username)}</text>
+    <g>
+      <text class="type-in" x="${gridX0}" y="${gridY0 + gridH + 54}" font-size="21" font-weight="700" fill="${palette.text}" style="animation-delay:1.80s">${esc(config.role)}</text>
+      <g class="blur-fade" style="animation-delay:2.25s">
+        <rect x="${gridX0}" y="${gridY0 + gridH + 74}" width="10" height="10" rx="2" fill="${palette.squares[3]}"/>
+        <text class="type-in" x="${gridX0 + 18}" y="${gridY0 + gridH + 83}" font-size="14" font-weight="400" fill="${palette.secondary}" style="animation-delay:2.35s">${esc(config.location)}  ·  @${esc(config.username)}</text>
+      </g>
     </g>
   `;
 
@@ -218,16 +253,17 @@ async function renderAbout(config, palette) {
   const rows = commits.map((c, i) => {
     const y = startY + i * rowH;
     const hash = shortHash(c.message);
-    const delay = (0.3 + i * 0.4).toFixed(2);
+    const delay = (0.25 + i * 0.42).toFixed(2);
+    const typeDelay = (0.35 + i * 0.42).toFixed(2);
     const isHead = i === 0;
     const nodeFill = isHead ? palette.squares[4] : palette.squares[2];
 
-    return `<g class="sq" style="animation-delay:${delay}s">
-      <rect x="${lineX - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="${nodeFill}"/>
-      <text x="82" y="${y + 4}" font-size="14" font-weight="700" fill="${palette.squares[3]}">${hash}</text>
-      ${isHead ? `<text x="156" y="${y + 4}" font-size="13" font-weight="700" fill="${palette.squares[4]}">(HEAD -&gt; main)</text>` : ''}
-      <text x="${isHead ? 286 : 156}" y="${y + 4}" font-size="14" font-weight="400" fill="${palette.text}">${esc(c.message)}</text>
-      <text x="${W - 42}" y="${y + 4}" text-anchor="end" font-size="13" font-weight="400" fill="${palette.secondary}">${esc(c.date)}</text>
+    return `<g>
+      <rect class="sq" x="${lineX - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="${nodeFill}" style="animation-delay:${delay}s"/>
+      <text class="blur-fade" x="82" y="${y + 4}" font-size="14" font-weight="700" fill="${palette.squares[3]}" style="animation-delay:${delay}s">${hash}</text>
+      ${isHead ? `<text class="blur-fade" x="156" y="${y + 4}" font-size="13" font-weight="700" fill="${palette.squares[4]}" style="animation-delay:${delay}s">(HEAD -&gt; main)</text>` : ''}
+      <text class="type-in" x="${isHead ? 286 : 156}" y="${y + 4}" font-size="14" font-weight="400" fill="${palette.text}" style="animation-delay:${typeDelay}s">${esc(c.message)}</text>
+      <text class="blur-fade" x="${W - 42}" y="${y + 4}" text-anchor="end" font-size="13" font-weight="400" fill="${palette.secondary}" style="animation-delay:${typeDelay}s">${esc(c.date)}</text>
     </g>`;
   });
 
@@ -387,7 +423,7 @@ async function renderStats(data, palette) {
     const numY = baseLineY - count * (blockH + blockGap) - 10;
     const numDelay = (0.2 + colIdx * 0.16 + count * 0.08 + 0.1).toFixed(2);
     towers.push(
-      `<text class="sq" x="${cx}" y="${numY}" text-anchor="middle" font-size="14" font-weight="700" fill="${palette.text}" style="animation-delay:${numDelay}s">${fmtNum(item.value)}</text>`
+      `<text class="blur-fade" x="${cx}" y="${numY}" text-anchor="middle" font-size="14" font-weight="700" fill="${palette.text}" style="animation-delay:${numDelay}s">${fmtNum(item.value)}</text>`
     );
     towers.push(
       `<text x="${cx}" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="${palette.secondary}">${esc(item.label)}</text>`
@@ -476,11 +512,11 @@ async function renderLanguages(data, palette) {
   const legendItems = topLangs.map((lang, idx) => {
     const y = 84 + idx * 38;
     const color = lang.color || palette.squares[4 - (idx % 4)];
-    const delay = (0.3 + idx * 0.25).toFixed(2);
-    return `<g class="sq" style="animation-delay:${delay}s">
-      <rect x="${legendX}" y="${y - 11}" width="14" height="14" rx="3" fill="${color}"/>
-      <text x="${legendX + 24}" y="${y}" font-size="14" font-weight="700" fill="${palette.text}">${esc(lang.name)}</text>
-      <text x="${W - 32}" y="${y}" text-anchor="end" font-size="14" font-weight="400" fill="${palette.secondary}">${counts[idx]}%</text>
+    const delay = (0.35 + idx * 0.28).toFixed(2);
+    return `<g>
+      <rect class="sq" x="${legendX}" y="${y - 11}" width="14" height="14" rx="3" fill="${color}" style="animation-delay:${delay}s"/>
+      <text class="type-in" x="${legendX + 24}" y="${y}" font-size="14" font-weight="700" fill="${palette.text}" style="animation-delay:${delay}s">${esc(lang.name)}</text>
+      <text class="blur-fade" x="${W - 32}" y="${y}" text-anchor="end" font-size="14" font-weight="400" fill="${palette.secondary}" style="animation-delay:${delay}s">${counts[idx]}%</text>
     </g>`;
   });
 
@@ -577,12 +613,12 @@ async function renderStreak(data, palette) {
   ];
 
   const statsMarkup = statBlocks.map((s, idx) => {
-    const delay = (0.8 + idx * 0.3).toFixed(2);
-    return `<g class="sq" style="animation-delay:${delay}s">
-      <rect x="${statsX}" y="${s.y - 10}" width="10" height="10" rx="2" fill="${idx === 2 ? palette.squares[4] : palette.squares[3]}"/>
-      <text x="${statsX + 18}" y="${s.y}" font-size="12" font-weight="400" fill="${palette.secondary}">${esc(s.title)}</text>
-      <text x="${W - 42}" y="${s.y}" text-anchor="end" font-size="16" font-weight="700" fill="${palette.text}">${esc(s.value)}</text>
-      <text x="${W - 42}" y="${s.y + 18}" text-anchor="end" font-size="11" font-weight="400" fill="${palette.secondary}">${esc(s.sub)}</text>
+    const delay = (0.75 + idx * 0.38).toFixed(2);
+    return `<g>
+      <rect class="sq" x="${statsX}" y="${s.y - 10}" width="10" height="10" rx="2" fill="${idx === 2 ? palette.squares[4] : palette.squares[3]}" style="animation-delay:${delay}s"/>
+      <text class="type-in" x="${statsX + 18}" y="${s.y}" font-size="12" font-weight="400" fill="${palette.secondary}" style="animation-delay:${delay}s">${esc(s.title)}</text>
+      <text class="blur-fade" x="${W - 42}" y="${s.y}" text-anchor="end" font-size="16" font-weight="700" fill="${palette.text}" style="animation-delay:${delay}s">${esc(s.value)}</text>
+      <text class="blur-fade" x="${W - 42}" y="${s.y + 18}" text-anchor="end" font-size="11" font-weight="400" fill="${palette.secondary}" style="animation-delay:${(Number(delay) + 0.12).toFixed(2)}s">${esc(s.sub)}</text>
     </g>`;
   });
 
@@ -679,17 +715,20 @@ async function renderProjectCard(project, idx, palette) {
   });
 
   const langColor = LANG_COLORS[project.language] || palette.squares[4];
-  const delay = (0.15 + idx * 0.12).toFixed(2);
+  const delay = (0.15 + idx * 0.22).toFixed(2);
+  const descDelay = (0.3 + idx * 0.22).toFixed(2);
 
   const body = `
-    <g class="sq" style="animation-delay:${delay}s">
-      <rect x="32" y="28" width="12" height="12" rx="3" fill="${palette.squares[4]}"/>
-      <text x="54" y="39" font-size="18" font-weight="700" fill="${palette.text}">${esc(project.name)}</text>
-      <text x="${W - 32}" y="39" text-anchor="end" font-size="15" font-weight="700" fill="${palette.squares[3]}">-&gt;</text>
-      <text x="32" y="78" font-size="13.5" font-weight="400" fill="${palette.secondary}">${esc(lines[0] || '')}</text>
-      ${lines[1] ? `<text x="32" y="99" font-size="13.5" font-weight="400" fill="${palette.secondary}">${esc(lines[1])}</text>` : ''}
-      <circle cx="${W - 110}" cy="154" r="5" fill="${langColor}"/>
-      <text x="${W - 98}" y="158" font-size="12" font-weight="400" fill="${palette.secondary}">${esc(project.language)}</text>
+    <g>
+      <rect class="sq" x="32" y="28" width="12" height="12" rx="3" fill="${palette.squares[4]}" style="animation-delay:${delay}s"/>
+      <text class="type-in" x="54" y="39" font-size="18" font-weight="700" fill="${palette.text}" style="animation-delay:${delay}s">${esc(project.name)}</text>
+      <text class="blur-fade" x="${W - 32}" y="39" text-anchor="end" font-size="15" font-weight="700" fill="${palette.squares[3]}" style="animation-delay:${delay}s">-&gt;</text>
+      <text class="type-in" x="32" y="78" font-size="13.5" font-weight="400" fill="${palette.secondary}" style="animation-delay:${descDelay}s">${esc(lines[0] || '')}</text>
+      ${lines[1] ? `<text class="type-in" x="32" y="99" font-size="13.5" font-weight="400" fill="${palette.secondary}" style="animation-delay:${(Number(descDelay) + 0.14).toFixed(2)}s">${esc(lines[1])}</text>` : ''}
+      <g class="blur-fade" style="animation-delay:${descDelay}s">
+        <circle cx="${W - 110}" cy="154" r="5" fill="${langColor}"/>
+        <text x="${W - 98}" y="158" font-size="12" font-weight="400" fill="${palette.secondary}">${esc(project.language)}</text>
+      </g>
     </g>
     ${tagEls.join('\n    ')}
   `;
@@ -755,9 +794,9 @@ async function renderFooter(palette) {
   }
 
   const body = `
-    <text x="42" y="36" font-size="14" font-weight="700" fill="${palette.text}">$ git push origin main</text>
+    <text class="type-in" x="42" y="36" font-size="14" font-weight="700" fill="${palette.text}" style="animation-delay:0.05s">$ git push origin main</text>
     ${squares.join('\n    ')}
-    <text class="sq" x="42" y="102" font-size="13" font-weight="700" fill="${palette.squares[4]}" style="animation-delay:2.05s">Everything up-to-date</text>
+    <text class="type-in" x="42" y="102" font-size="13" font-weight="700" fill="${palette.squares[4]}" style="animation-delay:2.05s">Everything up-to-date</text>
   `;
 
   return wrapSvg({
