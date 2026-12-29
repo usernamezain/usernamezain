@@ -54,10 +54,7 @@
   <rect x="0.5" y="0.5" width="629" height="309" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
   
     <text x="32" y="38" font-size="13" font-weight="700" fill="#656D76">GITHUB STATS</text>
-    <g>
-    <rect x="516" y="16" width="94" height="22" rx="6" fill="#EBEDF0" stroke="#D0D7DE" stroke-width="1"/>
-    <text x="563" y="31" text-anchor="middle" font-size="10" font-weight="400" fill="#656D76">Sample data</text>
-  </g>
+    
     <rect class="drop-sq" x="70" y="232" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.20s"/>
     <rect class="drop-sq" x="70" y="214" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.28s"/>
     <rect class="drop-sq" x="70" y="196" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.36s"/>
@@ -66,35 +63,24 @@
     <rect class="drop-sq" x="70" y="142" width="54" height="14" rx="3" fill="#30A14E" style="animation-delay:0.60s"/>
     <rect class="drop-sq" x="70" y="124" width="54" height="14" rx="3" fill="#30A14E" style="animation-delay:0.68s"/>
     <rect class="drop-sq" x="70" y="106" width="54" height="14" rx="3" fill="#30A14E" style="animation-delay:0.76s"/>
-    <rect class="drop-sq" x="70" y="88" width="54" height="14" rx="3" fill="#216E39" style="animation-delay:0.84s"/>
-    <text class="sq" x="97" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:1.02s">642</text>
+    <text class="sq" x="97" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.94s">321</text>
     <text x="97" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#656D76">Commits</text>
     <rect class="drop-sq" x="179" y="232" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.36s"/>
-    <rect class="drop-sq" x="179" y="214" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.44s"/>
-    <rect class="drop-sq" x="179" y="196" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.52s"/>
-    <rect class="drop-sq" x="179" y="178" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:0.60s"/>
-    <rect class="drop-sq" x="179" y="160" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:0.68s"/>
-    <text class="sq" x="206" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.86s">38</text>
+    <text class="sq" x="206" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.54s">1</text>
     <text x="206" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#656D76">PRs</text>
     <rect class="drop-sq" x="288" y="232" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.52s"/>
-    <rect class="drop-sq" x="288" y="214" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.60s"/>
-    <rect class="drop-sq" x="288" y="196" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.68s"/>
-    <rect class="drop-sq" x="288" y="178" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:0.76s"/>
-    <text class="sq" x="315" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.94s">19</text>
+    <text class="sq" x="315" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.70s">1</text>
     <text x="315" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#656D76">Issues</text>
     <rect class="drop-sq" x="397" y="232" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.68s"/>
     <rect class="drop-sq" x="397" y="214" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.76s"/>
-    <rect class="drop-sq" x="397" y="196" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.84s"/>
-    <rect class="drop-sq" x="397" y="178" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:0.92s"/>
-    <rect class="drop-sq" x="397" y="160" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:1.00s"/>
-    <rect class="drop-sq" x="397" y="142" width="54" height="14" rx="3" fill="#30A14E" style="animation-delay:1.08s"/>
-    <text class="sq" x="424" y="132" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:1.26s">84</text>
+    <text class="sq" x="424" y="204" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:0.94s">4</text>
     <text x="424" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#656D76">Stars</text>
     <rect class="drop-sq" x="506" y="232" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.84s"/>
     <rect class="drop-sq" x="506" y="214" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:0.92s"/>
     <rect class="drop-sq" x="506" y="196" width="54" height="14" rx="3" fill="#9BE9A8" style="animation-delay:1.00s"/>
     <rect class="drop-sq" x="506" y="178" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:1.08s"/>
-    <text class="sq" x="533" y="168" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:1.26s">24</text>
+    <rect class="drop-sq" x="506" y="160" width="54" height="14" rx="3" fill="#40C463" style="animation-delay:1.16s"/>
+    <text class="sq" x="533" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1F2328" style="animation-delay:1.34s">33</text>
     <text x="533" y="278" text-anchor="middle" font-size="12" font-weight="400" fill="#656D76">Repos</text>
   
 </svg>
