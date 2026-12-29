@@ -1,0 +1,98 @@
+{
+  "username": "usernamezain",
+  "name": "ZAIN",
+  "role": "Senior Frontend Dev · Prompt Engineer & AI-Assisted Programmer",
+  "location": "Gujrat, Punjab, Pakistan",
+  "website": "https://zaindev.me",
+  "avatar": "profile/avatar.jpg",
+  "about": [
+    { "message": "Building Mughal.Dev — 3D WebGL & AI-assisted workflows", "date": "today" },
+    { "message": "Engineering production prompts, MCP tools & AI agents", "date": "this week" },
+    { "message": "Shipped Ultimate Empire & Bukhari Designers", "date": "last month" },
+    { "message": "Writing dev & AI guides on Medium, Hashnode & DEV.to", "date": "2024" }
+  ],
+  "stack": [
+    "Three.js",
+    "React",
+    "Next.js",
+    "TypeScript",
+    "Vue.js",
+    "Node.js",
+    "JavaScript",
+    "Vite",
+    "Tailwind CSS",
+    "HTML5",
+    "CSS3",
+    "GSAP",
+    "Framer Motion",
+    "WebGL",
+    "GraphQL",
+    "Docker",
+    "Claude",
+    "OpenAI",
+    "Gemini",
+    "Cursor",
+    "Prompt Eng",
+    "MCP",
+    "Python",
+    "Figma"
+  ],
+  "projects": [
+    {
+      "name": "Mughal.Dev",
+      "url": "https://zaindev.me",
+      "description": "3D immersive portfolio with WebGL shaders and interactive scenes.",
+      "language": "TypeScript",
+      "tags": ["Three.js", "R3F", "GSAP"]
+    },
+    {
+      "name": "Ultimate Empire",
+      "url": "https://github.com/usernamezain/ultimate-empire",
+      "description": "Organic social growth platform with fluid, smooth scrolling.",
+      "language": "JavaScript",
+      "tags": ["React", "GSAP", "Lenis"]
+    },
+    {
+      "name": "Bukhari Designers",
+      "url": "https://github.com/usernamezain/bukhari-designers",
+      "description": "Premium agency site for global graphic and UI/UX services.",
+      "language": "TypeScript",
+      "tags": ["React", "TypeScript", "Lenis"]
+    },
+    {
+      "name": "usernamezain",
+      "url": "https://github.com/usernamezain/usernamezain",
+      "description": "Self-building GitHub profile README powered by animated SVG squares.",
+      "language": "JavaScript",
+      "tags": ["SVG", "Node.js", "Actions"]
+    }
+  ],
+  "links": [
+    { "label": "zaindev.me", "url": "https://zaindev.me", "icon": "website" },
+    { "label": "Instagram", "url": "https://instagram.com/zainalioffic", "icon": "instagram" },
+    { "label": "GitHub", "url": "https://github.com/usernamezain", "icon": "github" },
+    { "label": "Email", "url": "mailto:devmughal8@gmail.com", "icon": "gmail" },
+    { "label": "LinkedIn", "url": "https://linkedin.com/in/usernamezain", "icon": "linkedin" },
+    { "label": "Medium", "url": "https://medium.com/@devmughal8", "icon": "medium" },
+    { "label": "Hashnode", "url": "https://zaindev.hashnode.dev", "icon": "hashnode" },
+    { "label": "DEV.to", "url": "https://dev.to/zainme", "icon": "devto" }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FFFFFF",
+      "border": "#D0D7DE",
+      "text": "#1F2328",
+      "secondary": "#656D76",
+      "squares": ["#EBEDF0", "#9BE9A8", "#40C463", "#30A14E", "#216E39"],
+      "avatarShades": ["#EBEDF0", "#C6F3CE", "#9BE9A8", "#65D57C", "#40C463", "#30A14E", "#216E39"]
+    },
+    "dark": {
+      "card": "#0D1117",
+      "border": "#30363D",
+      "text": "#E6EDF3",
+      "secondary": "#8B949E",
+      "squares": ["#161B22", "#0E4429", "#006D32", "#26A641", "#39D353"],
+      "avatarShades": ["#161B22", "#0B2E1B", "#0E4429", "#006D32", "#1B8A3A", "#26A641", "#39D353"]
+    }
+  }
+}
