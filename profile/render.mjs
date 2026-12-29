@@ -642,6 +642,7 @@ async function renderProjectsHeading(palette) {
 const LANG_COLORS = {
   TypeScript: '#3178c6',
   JavaScript: '#f1e05a',
+  Rust: '#dea584',
   Python: '#3572A5',
   CSS: '#563d7c',
   HTML: '#e34c26'
@@ -777,7 +778,14 @@ function pictureTag(name, alt, width) {
 }
 
 function buildReadme(config) {
-  const projects = config.projects.slice(0, 4);
+  const projects = config.projects;
+  const projectRows = [];
+  for (let i = 0; i < projects.length; i += 2) {
+    const chunk = projects.slice(i, i + 2);
+    projectRows.push(
+      `<p align="center">\n  ${chunk.map((p, j) => `<a href="${esc(p.url)}">${pictureTag(`project-${i + j}`, p.name, '49%')}</a>`).join('\n  ')}\n</p>`
+    );
+  }
   const links = config.links;
   const linkRows = [];
   for (let i = 0; i < links.length; i += 4) {
@@ -813,15 +821,7 @@ function buildReadme(config) {
   ${pictureTag('projects-heading', 'Featured projects', '100%')}
 </p>
 
-<p align="center">
-  <a href="${esc(projects[0].url)}">${pictureTag('project-0', projects[0].name, '49%')}</a>
-  <a href="${esc(projects[1].url)}">${pictureTag('project-1', projects[1].name, '49%')}</a>
-</p>
-
-<p align="center">
-  <a href="${esc(projects[2].url)}">${pictureTag('project-2', projects[2].name, '49%')}</a>
-  <a href="${esc(projects[3].url)}">${pictureTag('project-3', projects[3].name, '49%')}</a>
-</p>
+${projectRows.join('\n\n')}
 
 ${linkRows.join('\n\n')}
 
@@ -871,7 +871,7 @@ async function main() {
       ['streak', await renderStreak(data, palette)],
       ['projects-heading', await renderProjectsHeading(palette)],
       ...await Promise.all(
-        config.projects.slice(0, 4).map(async (p, i) => [`project-${i}`, await renderProjectCard(p, i, palette)])
+        config.projects.map(async (p, i) => [`project-${i}`, await renderProjectCard(p, i, palette)])
       ),
       ...await Promise.all(
         config.links.map(async (l, i) => [`link-${i}`, await renderLinkCard(l, i, palette)])

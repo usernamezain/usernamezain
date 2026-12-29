@@ -6,10 +6,10 @@
   "website": "https://zaindev.me",
   "avatar": "profile/avatar.jpg",
   "about": [
-    { "message": "Building Mughal.Dev — 3D WebGL & AI-assisted workflows", "date": "today" },
-    { "message": "Engineering production prompts, MCP tools & AI agents", "date": "this week" },
-    { "message": "Shipped Ultimate Empire & Bukhari Designers", "date": "last month" },
-    { "message": "Writing dev & AI guides on Medium, Hashnode & DEV.to", "date": "2024" }
+    { "message": "Building vibe-inspector — Chrome Extension & MCP server for AI agents", "date": "today" },
+    { "message": "Shipping Arora & Terminal-Manager — AI desktop copilot & GPU terminal", "date": "this week" },
+    { "message": "Exploring Rust systems & 3D AI with Copse and 3d-from-ai", "date": "last month" },
+    { "message": "Prompt engineering, WebGL & dev writing on Medium, Hashnode & DEV.to", "date": "2024" }
   ],
   "stack": [
     {
@@ -43,32 +43,39 @@
   ],
   "projects": [
     {
-      "name": "Mughal.Dev",
-      "url": "https://zaindev.me",
-      "description": "3D immersive portfolio with WebGL shaders and interactive scenes.",
+      "name": "vibe-inspector",
+      "url": "https://github.com/usernamezain/vibe-inspector",
+      "description": "Visual element inspector Chrome Extension & MCP server for AI coding agents.",
       "language": "TypeScript",
-      "tags": ["Three.js", "R3F", "GSAP"]
+      "tags": ["TypeScript", "MCP", "Chrome"]
     },
     {
-      "name": "Ultimate Empire",
-      "url": "https://github.com/usernamezain/ultimate-empire",
-      "description": "Organic social growth platform with fluid, smooth scrolling.",
+      "name": "Arora",
+      "url": "https://github.com/usernamezain/Arora",
+      "description": "Ultra-fast, voice-first AI desktop copilot for Windows, macOS, and Linux.",
       "language": "JavaScript",
-      "tags": ["React", "GSAP", "Lenis"]
+      "tags": ["JavaScript", "Electron", "AI"]
     },
     {
-      "name": "Bukhari Designers",
-      "url": "https://github.com/usernamezain/bukhari-designers",
-      "description": "Premium agency site for global graphic and UI/UX services.",
+      "name": "Terminal-Manager",
+      "url": "https://github.com/usernamezain/Terminal-Manager",
+      "description": "GPU-accelerated multi-tab terminal workspace & AI coding agents hub.",
       "language": "TypeScript",
-      "tags": ["React", "TypeScript", "Lenis"]
+      "tags": ["TypeScript", "AI Agents", "Terminal"]
     },
     {
-      "name": "usernamezain",
-      "url": "https://github.com/usernamezain/usernamezain",
-      "description": "Self-building GitHub profile README powered by animated SVG squares.",
-      "language": "JavaScript",
-      "tags": ["SVG", "Node.js", "Actions"]
+      "name": "3d-from-ai",
+      "url": "https://github.com/usernamezain/3d-from-ai",
+      "description": "AI-driven 3D generation and interactive graphics built in Rust.",
+      "language": "Rust",
+      "tags": ["Rust", "3D", "AI"]
+    },
+    {
+      "name": "Copse",
+      "url": "https://github.com/usernamezain/Copse",
+      "description": "Fast, lightweight Rust systems & developer tooling project.",
+      "language": "Rust",
+      "tags": ["Rust", "Systems", "CLI"]
     }
   ],
   "links": [

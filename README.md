@@ -46,24 +46,31 @@
 </p>
 
 <p align="center">
-  <a href="https://zaindev.me"><picture>
+  <a href="https://github.com/usernamezain/vibe-inspector"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-0-dark.svg" />
-    <img src="profile/cards/project-0-light.svg" alt="Mughal.Dev" width="49%" />
+    <img src="profile/cards/project-0-light.svg" alt="vibe-inspector" width="49%" />
   </picture></a>
-  <a href="https://github.com/usernamezain/ultimate-empire"><picture>
+  <a href="https://github.com/usernamezain/Arora"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg" />
-    <img src="profile/cards/project-1-light.svg" alt="Ultimate Empire" width="49%" />
+    <img src="profile/cards/project-1-light.svg" alt="Arora" width="49%" />
   </picture></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/usernamezain/bukhari-designers"><picture>
+  <a href="https://github.com/usernamezain/Terminal-Manager"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg" />
-    <img src="profile/cards/project-2-light.svg" alt="Bukhari Designers" width="49%" />
+    <img src="profile/cards/project-2-light.svg" alt="Terminal-Manager" width="49%" />
   </picture></a>
-  <a href="https://github.com/usernamezain/usernamezain"><picture>
+  <a href="https://github.com/usernamezain/3d-from-ai"><picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg" />
-    <img src="profile/cards/project-3-light.svg" alt="usernamezain" width="49%" />
+    <img src="profile/cards/project-3-light.svg" alt="3d-from-ai" width="49%" />
+  </picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/usernamezain/Copse"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg" />
+    <img src="profile/cards/project-4-light.svg" alt="Copse" width="49%" />
   </picture></a>
 </p>
 
