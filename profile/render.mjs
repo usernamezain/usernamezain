@@ -811,6 +811,100 @@ async function renderLinkCard(link, idx, palette) {
   });
 }
 
+// 9B. GUIDE LINK CARD (1280 x 136)
+async function renderGuideCard(palette) {
+  const W = 1280;
+  const H = 136;
+  const title = 'BUILD YOUR OWN ANIMATED PROFILE README';
+  const sub = 'Full AI Agent Prompt + Simple Manual Method · Copy & Customize';
+  const cta = 'OPEN GUIDE.md ->';
+  const fontCss = await buildFontCss(`${title} ${sub} ${cta}`);
+
+  const blocks = [];
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 4; c++) {
+      const shade = palette.squares[(r + c) % 5];
+      const delay = (0.08 + (r + c) * 0.06).toFixed(2);
+      blocks.push(
+        `<rect class="sq" x="${42 + c * 15}" y="${32 + r * 15}" width="11" height="11" rx="2.5" fill="${shade}" style="animation-delay:${delay}s"/>`
+      );
+    }
+  }
+
+  const body = `
+    ${blocks.join('\n    ')}
+    <text class="type-in" x="122" y="56" font-size="18" font-weight="700" fill="${palette.text}" style="animation-delay:0.25s">${esc(title)}</text>
+    <text class="type-in" x="122" y="86" font-size="13.5" font-weight="400" fill="${palette.secondary}" style="animation-delay:0.45s">${esc(sub)}</text>
+    <g class="blur-fade" style="animation-delay:0.65s">
+      <rect x="${W - 228}" y="46" width="186" height="44" rx="10" fill="${palette.squares[0]}" stroke="${palette.squares[3]}" stroke-width="1.5"/>
+      <text x="${W - 135}" y="73" text-anchor="middle" font-size="13" font-weight="700" fill="${palette.squares[4]}">${esc(cta)}</text>
+    </g>
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    label: 'Guide: Build your own animated GitHub profile README',
+    fontCss,
+    palette,
+    body
+  });
+}
+
+// 9C. GUIDE HERO BANNER (1280 x 240, animated contribution blocks for top of GUIDE.md)
+async function renderGuideBanner(palette) {
+  const W = 1280;
+  const H = 240;
+  const title = 'CONTRIBUTION-SQUARE PROFILE GUIDE';
+  const sub = 'Self-Animating SVG Cards · Zero JS · Light & Dark Mode · Daily Auto-Sync';
+  const badge = 'AI PROMPT + MANUAL METHOD';
+  const fontCss = await buildFontCss(`${title} ${sub} ${badge}`);
+
+  const cols = 64;
+  const rows = 11;
+  const sq = 14;
+  const gap = 5;
+  const step = sq + gap;
+  const x0 = Math.round((W - (cols * step - gap)) / 2);
+  const y0 = 18;
+
+  const bgBlocks = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      // Frame the center text area cleanly with subtle squares inside and vibrant squares on edges
+      const inCenter = r >= 2 && r <= 8 && c >= 8 && c <= 55;
+      const hash = (r * 29 + c * 17 + 3) % 10;
+      const shade = inCenter
+        ? palette.squares[0]
+        : palette.squares[hash < 3 ? 0 : hash < 6 ? 1 : hash < 8 ? 2 : hash < 9 ? 3 : 4];
+      const delay = (((r + c) / (rows + cols)) * 1.1).toFixed(2);
+      bgBlocks.push(
+        `<rect class="av-sq" x="${x0 + c * step}" y="${y0 + r * step}" width="${sq}" height="${sq}" rx="3" fill="${shade}" style="animation-delay:${delay}s"/>`
+      );
+    }
+  }
+
+  const body = `
+    ${bgBlocks.join('\n    ')}
+    <rect x="200" y="50" width="880" height="140" rx="14" fill="${palette.card}" fill-opacity="0.92" stroke="${palette.border}" stroke-width="1"/>
+    <g class="blur-fade" style="animation-delay:0.25s">
+      <rect x="515" y="66" width="250" height="24" rx="6" fill="${palette.squares[0]}" stroke="${palette.squares[3]}" stroke-width="1"/>
+      <text x="640" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="${palette.squares[4]}">${esc(badge)}</text>
+    </g>
+    <text class="type-in" x="640" y="126" text-anchor="middle" font-size="24" font-weight="700" fill="${palette.text}" style="animation-delay:0.45s">${esc(title)}</text>
+    <text class="type-in" x="640" y="158" text-anchor="middle" font-size="13.5" font-weight="400" fill="${palette.secondary}" style="animation-delay:0.70s">${esc(sub)}</text>
+  `;
+
+  return wrapSvg({
+    width: W,
+    height: H,
+    label: 'Contribution-Square Profile Guide Banner',
+    fontCss,
+    palette,
+    body
+  });
+}
+
 // 9. FOOTER CARD (1280 x 130)
 async function renderFooter(palette) {
   const W = 1280;
@@ -904,6 +998,10 @@ ${projectRows.join('\n\n')}
 ${linkRows.join('\n\n')}
 
 <p align="center">
+  <a href="https://github.com/${esc(config.username)}/${esc(config.username)}/blob/main/GUIDE.md">${pictureTag('guide', 'How to build this animated GitHub profile README — Full Guide & Prompt', '100%')}</a>
+</p>
+
+<p align="center">
   ${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}
 </p>
 
@@ -954,6 +1052,8 @@ async function main() {
       ...await Promise.all(
         config.links.map(async (l, i) => [`link-${i}`, await renderLinkCard(l, i, palette)])
       ),
+      ['guide', await renderGuideCard(palette)],
+      ['guide-banner', await renderGuideBanner(palette)],
       ['footer', await renderFooter(palette)]
     ];
 

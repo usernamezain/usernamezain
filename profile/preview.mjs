@@ -51,6 +51,7 @@ function buildHtml(theme) {
     <div class="row">${card('project-4', '49%')}</div>
     <div class="row">${card('link-0', '23.5%')}${card('link-1', '23.5%')}${card('link-2', '23.5%')}${card('link-3', '23.5%')}</div>
     <div class="row">${card('link-4', '23.5%')}${card('link-5', '23.5%')}${card('link-6', '23.5%')}${card('link-7', '23.5%')}</div>
+    <div class="row">${card('guide', '100%')}</div>
     <div class="row">${card('footer', '100%')}</div>
   </div>
 </body>

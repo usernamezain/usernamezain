@@ -113,6 +113,13 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/usernamezain/usernamezain/blob/main/GUIDE.md"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/guide-dark.svg" />
+    <img src="profile/cards/guide-light.svg" alt="How to build this animated GitHub profile README — Full Guide &amp; Prompt" width="100%" />
+  </picture></a>
+</p>
+
+<p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
     <img src="profile/cards/footer-light.svg" alt="git push origin main — Everything up-to-date" width="100%" />

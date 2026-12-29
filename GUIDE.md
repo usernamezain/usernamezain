@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="profile/cards/guide-banner-dark.svg" />
+    <img src="profile/cards/guide-banner-light.svg" alt="Contribution-Square Profile Guide Banner" width="100%" />
+  </picture>
+</p>
+
 # Build an Animated Contribution-Square GitHub Profile README
 
 A complete guide — **both an interactive AI Agent Prompt and a Simple Manual Method** — to build a self-animating GitHub profile README made of contribution squares, using **[`usernamezain/usernamezain`](https://github.com/usernamezain/usernamezain)** as the working reference implementation.
