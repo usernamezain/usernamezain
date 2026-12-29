@@ -43,8 +43,31 @@ const NAME_TO_SLUG = {
   claude: 'siAnthropic',
   anthropic: 'siAnthropic',
   openai: 'siOpenai',
+  chatgpt: 'siOpenai',
   gemini: 'siGooglegemini',
-  cursor: 'siCursor'
+  cursor: 'siCursor',
+  'cursor ai': 'siCursor',
+  bootstrap: 'siBootstrap',
+  astro: 'siAstro',
+  express: 'siExpress',
+  mongodb: 'siMongodb',
+  postgresql: 'siPostgresql',
+  mysql: 'siMysql',
+  prisma: 'siPrisma',
+  supabase: 'siSupabase',
+  wordpress: 'siWordpress',
+  'headless wordpress': 'siWordpress',
+  'custom wp themes': 'siWordpress',
+  woocommerce: 'siWoocommerce',
+  shopify: 'siShopify',
+  'electron.js': 'siElectron',
+  electron: 'siElectron',
+  'chrome extensions': 'siGooglechrome',
+  'discord.js': 'siDiscord',
+  copilot: 'siGithubcopilot',
+  'replit agent': 'siReplit',
+  'v0.dev': 'siVercel',
+  'react three fiber': 'siThreedotjs'
 };
 
 const LINE_ICONS = {

@@ -12,30 +12,34 @@
     { "message": "Writing dev & AI guides on Medium, Hashnode & DEV.to", "date": "2024" }
   ],
   "stack": [
-    "Three.js",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Vue.js",
-    "Node.js",
-    "JavaScript",
-    "Vite",
-    "Tailwind CSS",
-    "HTML5",
-    "CSS3",
-    "GSAP",
-    "Framer Motion",
-    "WebGL",
-    "GraphQL",
-    "Docker",
-    "Claude",
-    "OpenAI",
-    "Gemini",
-    "Cursor",
-    "Prompt Eng",
-    "MCP",
-    "Python",
-    "Figma"
+    {
+      "title": "01 Frontend Technologies",
+      "items": ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap", "Astro", "Vite"]
+    },
+    {
+      "title": "02 Motion & Animation Systems",
+      "items": ["GSAP", "ScrollTrigger", "Lenis", "Anime.js", "Framer Motion", "CSS Keyframes", "SVG Animation", "Canvas 2D API"]
+    },
+    {
+      "title": "03 3D & WebGL Graphics",
+      "items": ["Three.js", "React Three Fiber", "GLSL Shaders", "WebGL", "3D Particle Systems"]
+    },
+    {
+      "title": "04 Backend & Databases",
+      "items": ["Node.js", "Express", "MongoDB", "PostgreSQL", "MySQL", "Prisma", "Supabase", "Neon", "REST APIs", "WebSockets"]
+    },
+    {
+      "title": "05 CMS & Headless Platforms",
+      "items": ["WordPress", "WooCommerce", "Custom WP Themes", "Headless WordPress", "Shopify"]
+    },
+    {
+      "title": "06 Desktop Apps, Extensions & Tools",
+      "items": ["Electron.js", "Chrome Extensions", "Discord.js", "CLI Development"]
+    },
+    {
+      "title": "07 AI-Assisted Development",
+      "items": ["Cursor AI", "Lovable", "Antigravity IDE", "Kiro AI", "Trae AI", "ChatGPT", "Claude", "Gemini", "v0.dev", "Bolt.new", "Replit Agent", "Copilot", "Phind", "Grok", "Devin", "Windsurf"]
+    }
   ],
   "projects": [
     {

@@ -264,39 +264,56 @@ async function renderAbout(config, palette) {
   });
 }
 
-// 3. STACK CARD (8 tiles per row, 1280 x 280)
+// 3. STACK CARD (categorized 8 tiles per row)
 async function renderStack(config, palette) {
   const W = 1280;
-  const tools = config.stack.slice(0, 24);
+  const categories = Array.isArray(config.stack) && typeof config.stack[0] === 'string'
+    ? [{ title: 'TECH STACK', items: config.stack }]
+    : config.stack;
+
   const cols = 8;
-  const rowsCount = Math.ceil(tools.length / cols);
   const tileW = 140;
-  const tileH = 88;
+  const tileH = 52;
   const gapX = 11;
-  const gapY = 12;
-  const H = 64 + rowsCount * tileH + (rowsCount - 1) * gapY + 28;
+  const gapY = 8;
   const x0 = Math.round((W - (cols * tileW + (cols - 1) * gapX)) / 2);
-  const y0 = 60;
 
-  const textForFont = 'TECH STACK ' + tools.join(' ');
-  const fontCss = await buildFontCss(textForFont);
+  let curY = 58;
+  const tiles = [];
+  let globalIdx = 0;
 
-  const tiles = tools.map((tool, idx) => {
-    const r = Math.floor(idx / cols);
-    const c = idx % cols;
-    const x = x0 + c * (tileW + gapX);
-    const y = y0 + r * (tileH + gapY);
-    const delay = (0.15 + idx * 0.1).toFixed(2);
-    const iconInner = getIconInner(tool, palette.squares[4]);
+  for (const cat of categories) {
+    tiles.push(
+      `<text x="${x0}" y="${curY}" font-size="12" font-weight="700" fill="${palette.squares[3]}">${esc(cat.title)} (${cat.items.length})</text>`
+    );
+    curY += 12;
 
-    return `<g class="flip-tile" style="animation-delay:${delay}s">
-      <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${palette.squares[0]}" stroke="${palette.border}" stroke-width="1"/>
-      <g transform="translate(${x + tileW / 2 - 14}, ${y + 18}) scale(1.16)">
-        ${iconInner}
-      </g>
-      <text x="${x + tileW / 2}" y="${y + 70}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${palette.text}">${esc(tool)}</text>
-    </g>`;
-  });
+    cat.items.forEach((tool, idx) => {
+      const r = Math.floor(idx / cols);
+      const c = idx % cols;
+      const x = x0 + c * (tileW + gapX);
+      const y = curY + r * (tileH + gapY);
+      const delay = (0.1 + Math.min(globalIdx * 0.035, 2.2)).toFixed(2);
+      globalIdx += 1;
+      const iconInner = getIconInner(tool, palette.squares[4]);
+      const label = tool.length > 15 ? tool.slice(0, 14) + '…' : tool;
+
+      tiles.push(`<g class="flip-tile" style="animation-delay:${delay}s">
+        <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="8" fill="${palette.squares[0]}" stroke="${palette.border}" stroke-width="1"/>
+        <g transform="translate(${x + 10}, ${y + 16}) scale(0.82)">
+          ${iconInner}
+        </g>
+        <text x="${x + 36}" y="${y + 30}" font-size="10.5" font-weight="700" fill="${palette.text}">${esc(label)}</text>
+      </g>`);
+    });
+
+    const rowsCount = Math.ceil(cat.items.length / cols);
+    curY += rowsCount * tileH + (rowsCount - 1) * gapY + 28;
+  }
+
+  const H = curY + 6;
+  const allText = 'TECH STACK ' + categories.map((c) => `${c.title} (${c.items.length}) ` + c.items.join(' ')).join(' ') + '…';
+  const fontCss = await buildFontCss(allText);
 
   const extraCss = `
     .flip-tile {
@@ -315,7 +332,7 @@ async function renderStack(config, palette) {
   `;
 
   const body = `
-    <text x="42" y="38" font-size="13" font-weight="700" fill="${palette.secondary}">TECH STACK</text>
+    <text x="${x0}" y="34" font-size="13" font-weight="700" fill="${palette.secondary}">TECH STACK · ${globalIdx} TECHNOLOGIES</text>
     ${tiles.join('\n    ')}
   `;
 
