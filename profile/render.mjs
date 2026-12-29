@@ -218,7 +218,7 @@ async function renderHeader(config, avatarGrid, palette) {
       <rect class="sweep" x="${gridX0}" y="${gridY0}" width="160" height="${gridH}" fill="url(#sweepGrad)"/>
     </g>
     <g>
-      <text class="type-in" x="${gridX0}" y="${gridY0 + gridH + 54}" font-size="21" font-weight="700" fill="${palette.text}" style="animation-delay:1.80s">${esc(config.role)}</text>
+      <text class="type-in" x="${gridX0}" y="${gridY0 + gridH + 54}" font-size="18.5" font-weight="700" fill="${palette.text}" style="animation-delay:1.80s">${esc(config.role)}</text>
       <g class="blur-fade" style="animation-delay:2.25s">
         <rect x="${gridX0}" y="${gridY0 + gridH + 74}" width="10" height="10" rx="2" fill="${palette.squares[3]}"/>
         <text class="type-in" x="${gridX0 + 18}" y="${gridY0 + gridH + 83}" font-size="14" font-weight="400" fill="${palette.secondary}" style="animation-delay:2.35s">${esc(config.location)}  ·  @${esc(config.username)}</text>
@@ -248,22 +248,28 @@ async function renderAbout(config, palette) {
   const startY = 82;
   const rowH = 44;
   const lineX = 54;
-  const lineLen = (commits.length - 1) * rowH;
+  const endY = startY + (commits.length - 1) * rowH;
+  const lineLen = endY - startY;
 
   const rows = commits.map((c, i) => {
     const y = startY + i * rowH;
     const hash = shortHash(c.message);
     const delay = (0.25 + i * 0.42).toFixed(2);
-    const typeDelay = (0.35 + i * 0.42).toFixed(2);
+    const slideDelay = (0.35 + i * 0.42).toFixed(2);
     const isHead = i === 0;
     const nodeFill = isHead ? palette.squares[4] : palette.squares[2];
+    const msgX = isHead ? 286 : 156;
+    const maxChars = isHead ? 64 : 78;
+    const msgText = c.message.length > maxChars ? c.message.slice(0, maxChars - 1) + '…' : c.message;
 
     return `<g>
       <rect class="sq" x="${lineX - 6}" y="${y - 6}" width="12" height="12" rx="3" fill="${nodeFill}" style="animation-delay:${delay}s"/>
-      <text class="blur-fade" x="82" y="${y + 4}" font-size="14" font-weight="700" fill="${palette.squares[3]}" style="animation-delay:${delay}s">${hash}</text>
-      ${isHead ? `<text class="blur-fade" x="156" y="${y + 4}" font-size="13" font-weight="700" fill="${palette.squares[4]}" style="animation-delay:${delay}s">(HEAD -&gt; main)</text>` : ''}
-      <text class="type-in" x="${isHead ? 286 : 156}" y="${y + 4}" font-size="14" font-weight="400" fill="${palette.text}" style="animation-delay:${typeDelay}s">${esc(c.message)}</text>
-      <text class="blur-fade" x="${W - 42}" y="${y + 4}" text-anchor="end" font-size="13" font-weight="400" fill="${palette.secondary}" style="animation-delay:${typeDelay}s">${esc(c.date)}</text>
+      <text class="slide-blur" x="82" y="${y + 4}" font-size="14" font-weight="700" fill="${palette.squares[3]}" style="animation-delay:${delay}s">${hash}</text>
+      ${isHead ? `<text class="slide-blur" x="156" y="${y + 4}" font-size="13" font-weight="700" fill="${palette.squares[4]}" style="animation-delay:${delay}s">(HEAD -&gt; main)</text>` : ''}
+      <g clip-path="url(#aboutMsgClip)">
+        <text class="slide-blur" x="${msgX}" y="${y + 4}" font-size="14" font-weight="400" fill="${palette.text}" style="animation-delay:${slideDelay}s">${esc(msgText)}</text>
+      </g>
+      <text class="blur-fade" x="${W - 42}" y="${y + 4}" text-anchor="end" font-size="13" font-weight="400" fill="${palette.secondary}" style="animation-delay:${slideDelay}s">${esc(c.date)}</text>
     </g>`;
   });
 
@@ -271,21 +277,38 @@ async function renderAbout(config, palette) {
     .branch-line {
       stroke-dasharray: ${lineLen};
       stroke-dashoffset: ${lineLen};
-      animation: drawLine 12s ease-out infinite;
+      animation: drawLineUp 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    @keyframes drawLine {
+    @keyframes drawLineUp {
       0% { stroke-dashoffset: ${lineLen}; opacity: 0; }
       4% { opacity: 1; }
-      20% { stroke-dashoffset: 0; opacity: 1; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
       86% { stroke-dashoffset: 0; opacity: 1; }
       93% { stroke-dashoffset: ${lineLen}; opacity: 0; }
       100% { stroke-dashoffset: ${lineLen}; opacity: 0; }
     }
+    .slide-blur {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: slideLeftBlur 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    @keyframes slideLeftBlur {
+      0% { opacity: 0; filter: blur(5px); transform: translateX(-26px) translateY(8px) scaleY(0.85); }
+      9% { opacity: 1; filter: blur(0px); transform: translateX(0) translateY(0) scaleY(1); }
+      86% { opacity: 1; filter: blur(0px); transform: translateX(0) translateY(0) scaleY(1); }
+      93% { opacity: 0; filter: blur(5px); transform: translateX(12px) translateY(-4px) scaleY(0.95); }
+      100% { opacity: 0; filter: blur(5px); transform: translateX(12px) translateY(-4px) scaleY(0.95); }
+    }
   `;
 
   const body = `
-    <text x="42" y="38" font-size="13" font-weight="700" fill="${palette.secondary}">$ git log --graph --oneline</text>
-    <line class="branch-line" x1="${lineX}" y1="${startY}" x2="${lineX}" y2="${startY + lineLen}" stroke="${palette.squares[2]}" stroke-width="2.5" stroke-linecap="round"/>
+    <defs>
+      <clipPath id="aboutMsgClip">
+        <rect x="70" y="54" width="${W - 210}" height="${H - 72}"/>
+      </clipPath>
+    </defs>
+    <text class="slide-blur" x="42" y="38" font-size="13" font-weight="700" fill="${palette.secondary}" style="animation-delay:0.05s">$ git log --graph --oneline</text>
+    <line class="branch-line" x1="${lineX}" y1="${endY}" x2="${lineX}" y2="${startY}" stroke="${palette.squares[2]}" stroke-width="2.5" stroke-linecap="butt"/>
     ${rows.join('\n    ')}
   `;
 

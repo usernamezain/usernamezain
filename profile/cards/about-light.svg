@@ -64,15 +64,27 @@
     .branch-line {
       stroke-dasharray: 132;
       stroke-dashoffset: 132;
-      animation: drawLine 12s ease-out infinite;
+      animation: drawLineUp 12s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    @keyframes drawLine {
+    @keyframes drawLineUp {
       0% { stroke-dashoffset: 132; opacity: 0; }
       4% { opacity: 1; }
-      20% { stroke-dashoffset: 0; opacity: 1; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
       86% { stroke-dashoffset: 0; opacity: 1; }
       93% { stroke-dashoffset: 132; opacity: 0; }
       100% { stroke-dashoffset: 132; opacity: 0; }
+    }
+    .slide-blur {
+      transform-box: fill-box;
+      transform-origin: left bottom;
+      animation: slideLeftBlur 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    @keyframes slideLeftBlur {
+      0% { opacity: 0; filter: blur(5px); transform: translateX(-26px) translateY(8px) scaleY(0.85); }
+      9% { opacity: 1; filter: blur(0px); transform: translateX(0) translateY(0) scaleY(1); }
+      86% { opacity: 1; filter: blur(0px); transform: translateX(0) translateY(0) scaleY(1); }
+      93% { opacity: 0; filter: blur(5px); transform: translateX(12px) translateY(-4px) scaleY(0.95); }
+      100% { opacity: 0; filter: blur(5px); transform: translateX(12px) translateY(-4px) scaleY(0.95); }
     }
   
     @media (prefers-reduced-motion: reduce) {
@@ -86,34 +98,47 @@
   </style>
   <rect x="0.5" y="0.5" width="1279" height="269" rx="14" fill="#FFFFFF" stroke="#D0D7DE" stroke-width="1"/>
   
-    <text x="42" y="38" font-size="13" font-weight="700" fill="#656D76">$ git log --graph --oneline</text>
-    <line class="branch-line" x1="54" y1="82" x2="54" y2="214" stroke="#40C463" stroke-width="2.5" stroke-linecap="round"/>
+    <defs>
+      <clipPath id="aboutMsgClip">
+        <rect x="70" y="54" width="1070" height="198"/>
+      </clipPath>
+    </defs>
+    <text class="slide-blur" x="42" y="38" font-size="13" font-weight="700" fill="#656D76" style="animation-delay:0.05s">$ git log --graph --oneline</text>
+    <line class="branch-line" x1="54" y1="214" x2="54" y2="82" stroke="#40C463" stroke-width="2.5" stroke-linecap="butt"/>
     <g>
       <rect class="sq" x="48" y="76" width="12" height="12" rx="3" fill="#216E39" style="animation-delay:0.25s"/>
-      <text class="blur-fade" x="82" y="86" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:0.25s">b4e917b</text>
-      <text class="blur-fade" x="156" y="86" font-size="13" font-weight="700" fill="#216E39" style="animation-delay:0.25s">(HEAD -&gt; main)</text>
-      <text class="type-in" x="286" y="86" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:0.35s">Building vibe-inspector — Chrome Extension &amp; MCP server for AI agents</text>
+      <text class="slide-blur" x="82" y="86" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:0.25s">b4e917b</text>
+      <text class="slide-blur" x="156" y="86" font-size="13" font-weight="700" fill="#216E39" style="animation-delay:0.25s">(HEAD -&gt; main)</text>
+      <g clip-path="url(#aboutMsgClip)">
+        <text class="slide-blur" x="286" y="86" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:0.35s">Building vibe-inspector — Chrome Extension &amp; MCP server for AI …</text>
+      </g>
       <text class="blur-fade" x="1238" y="86" text-anchor="end" font-size="13" font-weight="400" fill="#656D76" style="animation-delay:0.35s">today</text>
     </g>
     <g>
       <rect class="sq" x="48" y="120" width="12" height="12" rx="3" fill="#40C463" style="animation-delay:0.67s"/>
-      <text class="blur-fade" x="82" y="130" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:0.67s">5101312</text>
+      <text class="slide-blur" x="82" y="130" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:0.67s">5101312</text>
       
-      <text class="type-in" x="156" y="130" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:0.77s">Shipping Arora &amp; Terminal-Manager — AI desktop copilot &amp; GPU terminal</text>
+      <g clip-path="url(#aboutMsgClip)">
+        <text class="slide-blur" x="156" y="130" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:0.77s">Shipping Arora &amp; Terminal-Manager — AI desktop copilot &amp; GPU terminal</text>
+      </g>
       <text class="blur-fade" x="1238" y="130" text-anchor="end" font-size="13" font-weight="400" fill="#656D76" style="animation-delay:0.77s">this week</text>
     </g>
     <g>
       <rect class="sq" x="48" y="164" width="12" height="12" rx="3" fill="#40C463" style="animation-delay:1.09s"/>
-      <text class="blur-fade" x="82" y="174" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:1.09s">f7ffe29</text>
+      <text class="slide-blur" x="82" y="174" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:1.09s">f7ffe29</text>
       
-      <text class="type-in" x="156" y="174" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:1.19s">Exploring Rust systems &amp; 3D AI with Copse and 3d-from-ai</text>
+      <g clip-path="url(#aboutMsgClip)">
+        <text class="slide-blur" x="156" y="174" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:1.19s">Exploring Rust systems &amp; 3D AI with Copse and 3d-from-ai</text>
+      </g>
       <text class="blur-fade" x="1238" y="174" text-anchor="end" font-size="13" font-weight="400" fill="#656D76" style="animation-delay:1.19s">last month</text>
     </g>
     <g>
       <rect class="sq" x="48" y="208" width="12" height="12" rx="3" fill="#40C463" style="animation-delay:1.51s"/>
-      <text class="blur-fade" x="82" y="218" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:1.51s">cf0ee76</text>
+      <text class="slide-blur" x="82" y="218" font-size="14" font-weight="700" fill="#30A14E" style="animation-delay:1.51s">cf0ee76</text>
       
-      <text class="type-in" x="156" y="218" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:1.61s">Prompt engineering, WebGL &amp; dev writing on Medium, Hashnode &amp; DEV.to</text>
+      <g clip-path="url(#aboutMsgClip)">
+        <text class="slide-blur" x="156" y="218" font-size="14" font-weight="400" fill="#1F2328" style="animation-delay:1.61s">Prompt engineering, WebGL &amp; dev writing on Medium, Hashnode &amp; DEV.to</text>
+      </g>
       <text class="blur-fade" x="1238" y="218" text-anchor="end" font-size="13" font-weight="400" fill="#656D76" style="animation-delay:1.61s">2024</text>
     </g>
   

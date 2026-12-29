@@ -2196,7 +2196,7 @@
       <rect class="sweep" x="454" y="46" width="160" height="184" fill="url(#sweepGrad)"/>
     </g>
     <g>
-      <text class="type-in" x="454" y="284" font-size="21" font-weight="700" fill="#1F2328" style="animation-delay:1.80s">Senior Frontend Dev · Prompt Engineer &amp; AI-Assisted Programmer</text>
+      <text class="type-in" x="454" y="284" font-size="18.5" font-weight="700" fill="#1F2328" style="animation-delay:1.80s">Senior Frontend Dev · Prompt Engineer &amp; AI-Assisted Programmer</text>
       <g class="blur-fade" style="animation-delay:2.25s">
         <rect x="454" y="304" width="10" height="10" rx="2" fill="#30A14E"/>
         <text class="type-in" x="472" y="313" font-size="14" font-weight="400" fill="#656D76" style="animation-delay:2.35s">Gujrat, Punjab, Pakistan  ·  @usernamezain</text>
