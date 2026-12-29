@@ -61,6 +61,17 @@
       100% { opacity: 0; filter: blur(4px); clip-path: inset(0 100% 0 0); }
     }
     
+    .dot-swipe {
+      animation: dotSwipe 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    @keyframes dotSwipe {
+      0% { opacity: 0; transform: translateX(18px); }
+      9% { opacity: 1; transform: translateX(0); }
+      86% { opacity: 1; transform: translateX(0); }
+      93% { opacity: 0; transform: translateX(-8px); }
+      100% { opacity: 0; transform: translateX(-8px); }
+    }
+  
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
@@ -72,13 +83,13 @@
   </style>
   <rect x="0.5" y="0.5" width="294" height="81" rx="14" fill="#0D1117" stroke="#30363D" stroke-width="1"/>
   
-    <g class="sq" style="animation-delay:0.15s">
+    <g class="sq" style="animation-delay:0.12s">
       <rect x="20" y="19" width="44" height="44" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1"/>
       <g transform="translate(30, 29)">
         <circle cx="12" cy="12" r="9" fill="none" stroke="#39D353" stroke-width="1.8"/><line x1="3" y1="12" x2="21" y2="12" fill="none" stroke="#39D353" stroke-width="1.8"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z" fill="none" stroke="#39D353" stroke-width="1.8"/>
       </g>
-      <text x="80" y="46" font-size="16" font-weight="700" fill="#E6EDF3">zaindev.me</text>
-      <rect x="265" y="35" width="12" height="12" rx="3" fill="#26A641"/>
     </g>
+    <text class="type-in" x="80" y="46" font-size="16" font-weight="700" fill="#E6EDF3" style="animation-delay:0.28s">zaindev.me</text>
+    <rect class="dot-swipe" x="265" y="35" width="12" height="12" rx="3" fill="#26A641" style="animation-delay:0.42s"/>
   
 </svg>

@@ -771,18 +771,33 @@ async function renderLinkCard(link, idx, palette) {
   const W = 295;
   const H = 82;
   const fontCss = await buildFontCss(link.label);
-  const delay = (0.15 + idx * 0.12).toFixed(2);
+  const logoDelay = (0.12 + idx * 0.1).toFixed(2);
+  const textDelay = (0.28 + idx * 0.1).toFixed(2);
+  const dotDelay = (0.42 + idx * 0.1).toFixed(2);
   const iconInner = getIconInner(link.icon || link.label, palette.squares[4]);
 
+  const extraCss = `
+    .dot-swipe {
+      animation: dotSwipe 12s cubic-bezier(0.22, 1, 0.36, 1) infinite backwards;
+    }
+    @keyframes dotSwipe {
+      0% { opacity: 0; transform: translateX(18px); }
+      9% { opacity: 1; transform: translateX(0); }
+      86% { opacity: 1; transform: translateX(0); }
+      93% { opacity: 0; transform: translateX(-8px); }
+      100% { opacity: 0; transform: translateX(-8px); }
+    }
+  `;
+
   const body = `
-    <g class="sq" style="animation-delay:${delay}s">
+    <g class="sq" style="animation-delay:${logoDelay}s">
       <rect x="20" y="19" width="44" height="44" rx="10" fill="${palette.squares[0]}" stroke="${palette.border}" stroke-width="1"/>
       <g transform="translate(30, 29)">
         ${iconInner}
       </g>
-      <text x="80" y="46" font-size="16" font-weight="700" fill="${palette.text}">${esc(link.label)}</text>
-      <rect x="${W - 30}" y="35" width="12" height="12" rx="3" fill="${palette.squares[3]}"/>
     </g>
+    <text class="type-in" x="80" y="46" font-size="16" font-weight="700" fill="${palette.text}" style="animation-delay:${textDelay}s">${esc(link.label)}</text>
+    <rect class="dot-swipe" x="${W - 30}" y="35" width="12" height="12" rx="3" fill="${palette.squares[3]}" style="animation-delay:${dotDelay}s"/>
   `;
 
   return wrapSvg({
@@ -790,6 +805,7 @@ async function renderLinkCard(link, idx, palette) {
     height: H,
     label: link.label,
     fontCss,
+    extraCss,
     palette,
     body
   });
