@@ -691,7 +691,7 @@ async function renderProjectsHeading(palette) {
 
   const body = `
     ${sqs}
-    <text x="134" y="40" font-size="15" font-weight="700" fill="${palette.text}">FEATURED PROJECTS</text>
+    <text class="type-in" x="134" y="40" font-size="15" font-weight="700" fill="${palette.text}" style="animation-delay:0.45s">FEATURED PROJECTS</text>
   `;
 
   return wrapSvg({ width: W, height: H, label: 'Featured projects', fontCss, palette, body });
