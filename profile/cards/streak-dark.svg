@@ -455,6 +455,7 @@
     <rect class="sq" x="858" y="120" width="13" height="13" rx="2.5" fill="#006D32" style="animation-delay:1.18s"/>
     <rect class="sq" x="858" y="136" width="13" height="13" rx="2.5" fill="#161B22" style="animation-delay:1.18s"/>
     <rect class="sq" x="858" y="152" width="13" height="13" rx="2.5" fill="#161B22" style="animation-delay:1.18s"/>
+    <rect class="sq" x="858" y="168" width="13" height="13" rx="2.5" fill="#161B22" style="animation-delay:1.18s"/>
     <line x1="892" y1="62" x2="892" y2="222" stroke="#30363D" stroke-width="1"/>
     <g>
       <rect class="sq" x="918" y="68" width="10" height="10" rx="2" fill="#26A641" style="animation-delay:0.75s"/>
